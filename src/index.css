@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: #fff;
+}
+
+/* Keep the existing red system as the default while allowing the header switch
+   to carry the same visual language through every section. */
+.theme-blue [class*="bg-red-600"] { background-color: rgb(37 99 235) !important; }
+.theme-blue [class*="bg-red-500"] { background-color: rgb(59 130 246) !important; }
+.theme-blue [class*="text-red-"] { color: rgb(96 165 250) !important; }
+.theme-blue [class*="border-red-"] { border-color: rgb(59 130 246 / 0.65) !important; }
+.theme-blue [class*="shadow-[0_0_20px_rgba(229,9,20"] { box-shadow: 0 0 20px rgb(37 99 235 / 0.6) !important; }
+.theme-blue [class~="bg-clip-text"] {
+  background-image: linear-gradient(to right, rgb(147 197 253), rgb(59 130 246), rgb(29 78 216)) !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.theme-blue [style*="229,9,20"] {
+  background: radial-gradient(circle, rgb(37 99 235 / 0.18), transparent 70%) !important;
+}
+
+[data-aos="drop-bounce"] {
+  opacity: 0;
+}
+[data-aos="drop-bounce"].aos-animate {
+  animation: dropBounce 1.2s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+}
+
+@keyframes dropBounce {
+  0% { transform: translateY(-300px); opacity: 0; }
+  50% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(-40px); opacity: 1; }
+  80% { transform: translateY(0); opacity: 1; }
+  90% { transform: translateY(-15px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
