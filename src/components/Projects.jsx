@@ -14,11 +14,15 @@ const Projects = () => {
   const mobileCarouselRef = useRef(null);
 
   const openProject = (project) => {
-    if (project.repositoryUrl) window.open(project.repositoryUrl, '_blank', 'noopener,noreferrer');
+    const targetUrl = project.liveUrl || project.repositoryUrl;
+    if (targetUrl) {
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
   };
 
   const handleProjectKeyDown = (event, project) => {
-    if (project.repositoryUrl && (event.key === 'Enter' || event.key === ' ')) {
+    const targetUrl = project.liveUrl || project.repositoryUrl;
+    if (targetUrl && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
       openProject(project);
     }
@@ -229,27 +233,48 @@ const Projects = () => {
                 className="w-full h-full rounded-[24px] overflow-hidden border border-white/15 bg-[#141414]/95 backdrop-blur-2xl shadow-[0_25px_50px_rgba(0,0,0,0.9)] transition-all duration-500 group hover:scale-[1.04] hover:border-red-600 hover:shadow-[0_35px_80px_rgba(229,9,20,0.35)] hover:-translate-y-2 relative z-10 p-7 flex flex-col justify-between"
                 onClick={() => openProject(project)}
                 onKeyDown={(event) => handleProjectKeyDown(event, project)}
-                role={project.repositoryUrl ? 'link' : undefined}
-                tabIndex={project.repositoryUrl ? 0 : undefined}
-                aria-label={project.repositoryUrl ? `Open ${project.title} repository` : undefined}
+                role={project.liveUrl || project.repositoryUrl ? 'link' : undefined}
+                tabIndex={project.liveUrl || project.repositoryUrl ? 0 : undefined}
+                aria-label={project.liveUrl ? `Open ${project.title} live website` : project.repositoryUrl ? `Open ${project.title} repository` : undefined}
               >
                 
                 {/* Top Card Header */}
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-red-500 bg-red-600/10 px-2.5 py-1 rounded border border-red-600/20">
-                    {project.episode}
-                  </span>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-red-500 bg-red-600/10 px-2.5 py-1 rounded border border-red-600/20">
+                      {project.episode}
+                    </span>
+                    {project.liveUrl && (
+                      <span className="inline-flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.18em] text-red-400 bg-red-600/10 border border-red-600/20 px-2 py-1 rounded-full whitespace-nowrap">
+                        <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
+                        LIVE
+                      </span>
+                    )}
+                  </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono text-red-400 font-bold">{project.episode}</span>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${project.title} live website`}
+                        onClick={(event) => event.stopPropagation()}
+                        className="text-[10px] font-mono uppercase tracking-wider text-red-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+                      >
+                        LIVE ↗
+                      </a>
+                    )}
                     {project.repositoryUrl && (
                       <a
                         href={project.repositoryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`Open ${project.title} source code`}
                         onClick={(event) => event.stopPropagation()}
-                        className="text-[10px] font-mono uppercase tracking-wider text-red-400 hover:text-white transition-colors"
+                        className="text-[10px] font-mono uppercase tracking-wider text-red-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
                       >
-                        Source ↗
+                        SOURCE ↗
                       </a>
                     )}
                     <span className="text-[10px] font-mono border border-white/30 px-1 text-white/70">CASE FILE</span>
@@ -316,26 +341,49 @@ const Projects = () => {
               className="w-full h-full rounded-[24px] overflow-hidden border border-white/15 bg-[#141414] p-6 flex flex-col justify-between shadow-[0_20px_40px_rgba(0,0,0,0.9)]"
               onClick={() => openProject(project)}
               onKeyDown={(event) => handleProjectKeyDown(event, project)}
-              role={project.repositoryUrl ? 'link' : undefined}
-              tabIndex={project.repositoryUrl ? 0 : undefined}
-              aria-label={project.repositoryUrl ? `Open ${project.title} repository` : undefined}
+              role={project.liveUrl || project.repositoryUrl ? 'link' : undefined}
+              tabIndex={project.liveUrl || project.repositoryUrl ? 0 : undefined}
+              aria-label={project.liveUrl ? `Open ${project.title} live website` : project.repositoryUrl ? `Open ${project.title} repository` : undefined}
             >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold tracking-widest text-red-500 bg-red-600/10 px-2 py-0.5 rounded">
-                  {project.episode}
-                </span>
-                <span className="text-xs font-mono text-red-400 font-bold">{project.episode}</span>
-                {project.repositoryUrl && (
-                  <a
-                    href={project.repositoryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                    className="text-[10px] font-mono uppercase tracking-wider text-red-400 hover:text-white transition-colors"
-                  >
-                    Source ↗
-                  </a>
-                )}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold tracking-widest text-red-500 bg-red-600/10 px-2 py-0.5 rounded">
+                    {project.episode}
+                  </span>
+                  {project.liveUrl && (
+                    <span className="inline-flex items-center gap-1 text-[8px] font-mono uppercase tracking-[0.18em] text-red-400 bg-red-600/10 border border-red-600/20 px-1.5 py-0.5 rounded-full">
+                      <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
+                      LIVE
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono text-red-400 font-bold">{project.episode}</span>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} live website`}
+                      onClick={(event) => event.stopPropagation()}
+                      className="text-[10px] font-mono uppercase tracking-wider text-red-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+                    >
+                      LIVE ↗
+                    </a>
+                  )}
+                  {project.repositoryUrl && (
+                    <a
+                      href={project.repositoryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} source code`}
+                      onClick={(event) => event.stopPropagation()}
+                      className="text-[10px] font-mono uppercase tracking-wider text-red-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+                    >
+                      SOURCE ↗
+                    </a>
+                  )}
+                </div>
               </div>
               <div className="space-y-2">
                 <h3 className="text-xl font-black text-white">{project.title}</h3>

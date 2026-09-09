@@ -9,6 +9,7 @@ import Projects from './components/Projects';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import FinalLandingSection from './components/FinalLandingSection';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -31,6 +32,7 @@ function App() {
       <Resume />
       <Contact />
       <Footer />
+      <FinalLandingSection />
     </main>
   );
 }

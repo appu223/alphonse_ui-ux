@@ -9,6 +9,7 @@ export const profileData = {
   email: 'alphonseniccori123@gmail.com',
   phone: '+91 9092038096',
   whatsappUrl: 'https://wa.me/919092038096',
+  telegramUrl: 'https://t.me/alphonse_niccori',
   socialLinks: {
     github: 'https://github.com/appu223',
     linkedin: 'https://www.linkedin.com/in/alphonse-niccori-568b45396',
@@ -129,7 +130,8 @@ export const projectsData = [
     description: 'A smart grocery-oriented application focused on simplifying grocery management and creating a practical digital shopping experience.',
     tags: ['Web', 'Application', 'User Experience'],
     episode: 'PROJECT 01',
-    repositoryUrl: null
+    repositoryUrl: null,
+    liveUrl: null
   },
   {
     title: 'Smart Cyber Hub',
@@ -137,7 +139,8 @@ export const projectsData = [
     description: 'A focused utility application concept exploring practical digital tools through a clean, accessible interface.',
     tags: ['Utility', 'Web', 'Interface'],
     episode: 'PROJECT 02',
-    repositoryUrl: 'https://github.com/appu223/cyber-cafe-system-PHP-MYSQL-'
+    repositoryUrl: 'https://github.com/appu223/cyber-cafe-system-PHP-MYSQL-',
+    liveUrl: null
   },
   {
     title: 'Car Shop Website',
@@ -145,7 +148,8 @@ export const projectsData = [
     description: 'A polished automotive shopping website experience designed around browsing, comparing, and discovering vehicles.',
     tags: ['Frontend', 'E-Commerce UI', 'Responsive'],
     episode: 'PROJECT 03',
-    repositoryUrl: null
+    repositoryUrl: null,
+    liveUrl: null
   },
   {
     title: 'School Management System',
@@ -153,7 +157,8 @@ export const projectsData = [
     description: 'A digital platform for managing school-related operations and information in one organized experience.',
     tags: ['Management', 'Web Application', 'Information'],
     episode: 'PROJECT 04',
-    repositoryUrl: 'https://github.com/appu223/SmartCommunityHub-Django-'
+    repositoryUrl: 'https://github.com/appu223/SmartCommunityHub-Django-',
+    liveUrl: null
   },
   {
     title: 'OpenCV Instagram Reels Scroller',
@@ -161,7 +166,8 @@ export const projectsData = [
     description: 'A technical experiment using Python and OpenCV to explore computer vision and visual interaction for scrolling reels.',
     tags: ['Python', 'OpenCV', 'Computer Vision'],
     episode: 'PROJECT 05',
-    repositoryUrl: 'https://github.com/appu223/Open-CV-auto-instagram-reels-scroller-python-'
+    repositoryUrl: 'https://github.com/appu223/Open-CV-auto-instagram-reels-scroller-python-',
+    liveUrl: null
   },
   {
     title: 'Smart Estate',
@@ -169,6 +175,25 @@ export const projectsData = [
     description: 'A modern digital real-estate experience focused on presenting property information with clarity and visual confidence.',
     tags: ['Real Estate', 'Web Application', 'UI'],
     episode: 'PROJECT 06',
-    repositoryUrl: 'https://github.com/appu223/SmartEstate-Django--python-'
+    repositoryUrl: 'https://github.com/appu223/SmartEstate-Django--python-',
+    liveUrl: null
+  },
+  {
+    title: 'Raja Studio',
+    category: 'Web / Creative Development',
+    description: 'A modern live web project focused on presenting creative work with refined visual storytelling and polished digital experiences.',
+    tags: ['React', 'Frontend', 'Live Project'],
+    episode: 'PROJECT 07',
+    repositoryUrl: null,
+    liveUrl: 'https://raja-studio-frontend.onrender.com/'
+  },
+  {
+    title: 'Priya Computer Solutions',
+    category: 'Web / Smart Management System',
+    description: 'A live smart computer sales, service and management platform built to streamline operations and support digital business workflows.',
+    tags: ['PHP', 'MySQL', 'Web Application'],
+    episode: 'PROJECT 08',
+    repositoryUrl: null,
+    liveUrl: 'https://priya-computer-solutions.great-site.net/'
   }
 ];
